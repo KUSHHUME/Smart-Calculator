@@ -1,0 +1,222 @@
+:root {
+    --bg-color: #0f172a;
+    --calc-bg: rgba(30, 41, 59, 0.85);
+    --calc-border: rgba(255, 255, 255, 0.1);
+    --output-bg: rgba(15, 23, 42, 0.9);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(255, 255, 255, 0.1);
+    --btn-active: rgba(255, 255, 255, 0.15);
+    
+    --operator-bg: #8b5cf6;
+    --operator-hover: #7c3aed;
+    --operator-active: #6d28d9;
+    
+    --action-bg: #475569;
+    --action-hover: #64748b;
+    --action-active: #334155;
+    
+    --equals-bg: #10b981;
+    --equals-hover: #059669;
+    --equals-active: #047857;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background animated blobs for premium feel */
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: #4f46e5;
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    background: #ec4899;
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+/* Calculator Container */
+.calculator {
+    position: relative;
+    z-index: 1;
+    width: 340px;
+    background: var(--calc-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--calc-border);
+    border-radius: 30px;
+    padding: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Output Display */
+.output {
+    background: var(--output-bg);
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    word-wrap: break-word;
+    word-break: break-all;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.05);
+    min-height: 120px;
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 16px;
+    min-height: 20px;
+    font-weight: 500;
+}
+
+.current-operand {
+    color: var(--text-primary);
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+/* Keypad Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 500;
+    border-radius: 16px;
+    padding: 18px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    background: var(--btn-active);
+    transform: translateY(1px);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+.btn-operator {
+    background: var(--operator-bg);
+    color: white;
+    font-size: 26px;
+}
+
+.btn-operator:hover {
+    background: var(--operator-hover);
+    box-shadow: 0 8px 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-operator:active {
+    background: var(--operator-active);
+}
+
+.btn-action {
+    background: var(--action-bg);
+    color: #f8fafc;
+    font-size: 20px;
+}
+
+.btn-action:hover {
+    background: var(--action-hover);
+}
+
+.btn-action:active {
+    background: var(--action-active);
+}
+
+.btn-equals {
+    background: var(--equals-bg);
+    font-size: 28px;
+}
+
+.btn-equals:hover {
+    background: var(--equals-hover);
+    box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3);
+}
+
+.btn-equals:active {
+    background: var(--equals-active);
+}
+
+.loading {
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
